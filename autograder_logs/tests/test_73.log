@@ -1,0 +1,89 @@
+{
+    "testcase": {
+        "section": "C.2",
+        "description": "Tests that for multiple input redirections, only the last one takes effect.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "cmd": "cat < test/file4.txt < test/file5.txt",
+                "sequential_outputs": [
+                    {
+                        "text": "This is file5.txt! I have 5 lines. This is line 1.",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "This is line 2.",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "This is line 3.",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "This is line 4.",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "This is line 5.",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": true
+    },
+    "events": [
+        {
+            "time": "2025-11-19T23:14:15.487858+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:14:15.488230+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='cat < test/file4.txt < test/file5.txt', sequential_outputs=[Line(text='This is file5.txt! I have 5 lines. This is line 1.', is_re=False, negative_match=False), Line(text='This is line 2.', is_re=False, negative_match=False), Line(text='This is line 3.', is_re=False, negative_match=False), Line(text='This is line 4.', is_re=False, negative_match=False), Line(text='This is line 5.', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:14:15.541089+05:30",
+            "type": "output",
+            "details": "This is file5.txt! I have 5 lines. This is line 1."
+        },
+        {
+            "time": "2025-11-19T23:14:15.541328+05:30",
+            "type": "output",
+            "details": "This is line 2."
+        },
+        {
+            "time": "2025-11-19T23:14:15.541408+05:30",
+            "type": "output",
+            "details": "This is line 3."
+        },
+        {
+            "time": "2025-11-19T23:14:15.541518+05:30",
+            "type": "output",
+            "details": "This is line 4."
+        },
+        {
+            "time": "2025-11-19T23:14:15.541848+05:30",
+            "type": "output",
+            "details": "This is line 5."
+        },
+        {
+            "time": "2025-11-19T23:14:15.541993+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> cat < test/file4.txt < test/file5.txt\nThis is file5.txt! I have 5 lines. This is line 1.\r\nThis is line 2.\r\nThis is line 3.\r\nThis is line 4.\r\nThis is line 5.<osnuser@osntesting:~> ",
+    "py_log": "2025-11-19 23:14:14,343 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78f014e588f0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_c6b92e6a7f9b4d0ca2a336e82d64e253', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpmok33g0c:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1889117\n    child_fd: 111\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e28280>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:14:15,487 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:15.487858+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:14:15,488 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:15.488230+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='cat < test/file4.txt < test/file5.txt', sequential_outputs=[Line(text='This is file5.txt! I have 5 lines. This is line 1.', is_re=False, negative_match=False), Line(text='This is line 2.', is_re=False, negative_match=False), Line(text='This is line 3.', is_re=False, negative_match=False), Line(text='This is line 4.', is_re=False, negative_match=False), Line(text='This is line 5.', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:14:15,541 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:15.541089+05:30\",\n        \"type\": \"output\",\n        \"details\": \"This is file5.txt! I have 5 lines. This is line 1.\"\n    }\n2025-11-19 23:14:15,541 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:15.541328+05:30\",\n        \"type\": \"output\",\n        \"details\": \"This is line 2.\"\n    }\n2025-11-19 23:14:15,541 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:15.541408+05:30\",\n        \"type\": \"output\",\n        \"details\": \"This is line 3.\"\n    }\n2025-11-19 23:14:15,541 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:15.541518+05:30\",\n        \"type\": \"output\",\n        \"details\": \"This is line 4.\"\n    }\n2025-11-19 23:14:15,541 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:15.541848+05:30\",\n        \"type\": \"output\",\n        \"details\": \"This is line 5.\"\n    }\n2025-11-19 23:14:15,542 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:15.541993+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:14:15,945 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x78f014e588f0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_c6b92e6a7f9b4d0ca2a336e82d64e253', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpmok33g0c:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): 'This is line 5.'\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(15, 38), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: 129\n    flag_eof: False\n    pid: 1889117\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e28280>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:14:15,946 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Cleaned up temp_dir: /tmp/tmpmok33g0c\n"
+}

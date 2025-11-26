@@ -1,0 +1,78 @@
+{
+    "testcase": {
+        "section": "B.2",
+        "description": "Tests that reveal prints a syntax error when more than one path argument is provided.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "cmd": "reveal folder1 folder2",
+                "sequential_outputs": [
+                    {
+                        "text": "reveal: Invalid Syntax!",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "reveal -l folder1 folder2",
+                "sequential_outputs": [
+                    {
+                        "text": "reveal: Invalid Syntax!",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": true
+    },
+    "events": [
+        {
+            "time": "2025-11-19T23:13:30.373915+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:13:30.374175+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='reveal folder1 folder2', sequential_outputs=[Line(text='reveal: Invalid Syntax!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:13:30.425151+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-19T23:13:30.425345+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:13:30.425450+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='reveal -l folder1 folder2', sequential_outputs=[Line(text='reveal: Invalid Syntax!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:13:30.476343+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-19T23:13:30.476564+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> reveal folder1 folder2\nNo such directory!\r\n<osnuser@osntesting:~> reveal -l folder1 folder2\nNo such directory!\r\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-19 23:13:29,419 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78f014e587a0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_b17422a1a5124229bbb18b86964c024a', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp963frm7r:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1712722\n    child_fd: 84\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e28dc0>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:13:30,374 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:30.373915+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:13:30,374 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:30.374175+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='reveal folder1 folder2', sequential_outputs=[Line(text='reveal: Invalid Syntax!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:13:30,425 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:30.425151+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-19 23:13:30,425 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:30.425345+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:13:30,425 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:30.425450+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='reveal -l folder1 folder2', sequential_outputs=[Line(text='reveal: Invalid Syntax!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:13:30,476 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:30.476343+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-19 23:13:30,476 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:30.476564+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:13:31,139 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x78f014e587a0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_b17422a1a5124229bbb18b86964c024a', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp963frm7r:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 1712722\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e28dc0>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:13:31,139 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Cleaned up temp_dir: /tmp/tmp963frm7r\n"
+}

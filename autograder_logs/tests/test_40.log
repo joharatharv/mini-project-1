@@ -1,0 +1,78 @@
+{
+    "testcase": {
+        "section": "B.1",
+        "description": "Tests that hop handles an attempt to change directory into a file, which should fail.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "cmd": "hop test/file4.txt",
+                "sequential_outputs": [
+                    {
+                        "text": "No such directory!",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "pwd",
+                "sequential_outputs": [
+                    {
+                        "text": "/app",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": true
+    },
+    "events": [
+        {
+            "time": "2025-11-19T23:13:15.526025+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:13:15.526281+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='hop test/file4.txt', sequential_outputs=[Line(text='No such directory!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:13:15.576989+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-19T23:13:15.577167+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:13:15.577254+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='pwd', sequential_outputs=[Line(text='/app', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:13:15.628943+05:30",
+            "type": "output",
+            "details": "/app"
+        },
+        {
+            "time": "2025-11-19T23:13:15.629300+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> hop test/file4.txt\nNo such directory!\r\n<osnuser@osntesting:~> pwd\n/app\r\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-19 23:13:14,886 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78f017ba65d0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_ce63fe7c41de484fa9fbcbfd10714785', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp73w5e6ak:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1658192\n    child_fd: 52\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e29c00>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:13:15,526 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:15.526025+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:13:15,526 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:15.526281+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='hop test/file4.txt', sequential_outputs=[Line(text='No such directory!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:13:15,577 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:15.576989+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-19 23:13:15,577 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:15.577167+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:13:15,577 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:15.577254+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='pwd', sequential_outputs=[Line(text='/app', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:13:15,629 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:15.628943+05:30\",\n        \"type\": \"output\",\n        \"details\": \"/app\"\n    }\n2025-11-19 23:13:15,629 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:13:15.629300+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:13:16,205 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - WARNING - Failed to remove container tester_ce63fe7c41de484fa9fbcbfd10714785: 409 Client Error for http+docker://localhost/v1.51/containers/cd7f56b8e61e659581b49c7cf8e4ad6d1e4d743e21c57c91e9163185a2a45970?v=False&link=False&force=True: Conflict (\"removal of container cd7f56b8e61e659581b49c7cf8e4ad6d1e4d743e21c57c91e9163185a2a45970 is already in progress\")\n2025-11-19 23:13:16,206 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x78f017ba65d0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_ce63fe7c41de484fa9fbcbfd10714785', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp73w5e6ak:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 1658192\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e29c00>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:13:16,206 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Cleaned up temp_dir: /tmp/tmp73w5e6ak\n"
+}

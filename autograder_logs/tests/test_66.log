@@ -1,0 +1,209 @@
+{
+    "testcase": {
+        "section": "B.3",
+        "description": "Tests that executing a `hop` command from history correctly changes the CWD and does not alter the history.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "cmd": "hop test/folder1",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": "~/test/folder1"
+            },
+            {
+                "expect_exit": false,
+                "cmd": "hop test/folder2",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": "~/test/folder2"
+            },
+            {
+                "expect_exit": false,
+                "cmd": "log execute 2",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "pwd",
+                "sequential_outputs": [
+                    {
+                        "text": "/app/test/folder1",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "log execute 1",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "pwd",
+                "sequential_outputs": [
+                    {
+                        "text": "/app/test/folder2",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "log",
+                "sequential_outputs": [
+                    {
+                        "text": "hop test/folder1",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "hop test/folder2",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": true
+    },
+    "events": [
+        {
+            "time": "2025-11-19T23:14:02.969231+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:14:02.969576+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='hop test/folder1', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after='~/test/folder1')"
+        },
+        {
+            "time": "2025-11-19T23:14:03.020799+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~/test/folder1> "
+        },
+        {
+            "time": "2025-11-19T23:14:03.021080+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='hop test/folder2', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after='~/test/folder2')"
+        },
+        {
+            "time": "2025-11-19T23:14:03.072641+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-19T23:14:03.073330+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~/test/folder1> "
+        },
+        {
+            "time": "2025-11-19T23:14:03.073739+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='log execute 2', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:14:03.124957+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-19T23:14:03.125217+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~/test/folder1> "
+        },
+        {
+            "time": "2025-11-19T23:14:03.125337+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='pwd', sequential_outputs=[Line(text='/app/test/folder1', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:14:03.178167+05:30",
+            "type": "output",
+            "details": "/app/test/folder1"
+        },
+        {
+            "time": "2025-11-19T23:14:03.178587+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~/test/folder1> "
+        },
+        {
+            "time": "2025-11-19T23:14:03.178694+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='log execute 1', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:14:03.231167+05:30",
+            "type": "output",
+            "details": "/app/test/folder1"
+        },
+        {
+            "time": "2025-11-19T23:14:03.231623+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~/test/folder1> "
+        },
+        {
+            "time": "2025-11-19T23:14:03.231805+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='pwd', sequential_outputs=[Line(text='/app/test/folder2', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:14:03.284511+05:30",
+            "type": "output",
+            "details": "/app/test/folder1"
+        },
+        {
+            "time": "2025-11-19T23:14:03.284960+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~/test/folder1> "
+        },
+        {
+            "time": "2025-11-19T23:14:03.285074+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='log', sequential_outputs=[Line(text='hop test/folder1', is_re=False, negative_match=False), Line(text='hop test/folder2', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:14:03.336094+05:30",
+            "type": "output",
+            "details": "hop test/folder1"
+        },
+        {
+            "time": "2025-11-19T23:14:03.336342+05:30",
+            "type": "output",
+            "details": "hop test/folder2"
+        },
+        {
+            "time": "2025-11-19T23:14:03.336411+05:30",
+            "type": "output",
+            "details": "pwd"
+        },
+        {
+            "time": "2025-11-19T23:14:03.336676+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~/test/folder1> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> hop test/folder1\n<osnuser@osntesting:~/test/folder1> hop test/folder2\nNo such directory!\r\n<osnuser@osntesting:~/test/folder1> log execute 2\nNo such directory!\r\n<osnuser@osntesting:~/test/folder1> pwd\n/app/test/folder1\r\n<osnuser@osntesting:~/test/folder1> log execute 1\n/app/test/folder1\r\n<osnuser@osntesting:~/test/folder1> pwd\n/app/test/folder1\r\n<osnuser@osntesting:~/test/folder1> log\nhop test/folder1\r\nhop test/folder2\r\npwd\r\n<osnuser@osntesting:~/test/folder1> ",
+    "py_log": "2025-11-19 23:14:01,747 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78f014e5b2f0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_66afc888aa8b4091ad3a3adf2eedb6c7', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp39jrsvo_:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1852806\n    child_fd: 108\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e2a080>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:14:02,969 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:02.969231+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:14:02,969 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:02.969576+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='hop test/folder1', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after='~/test/folder1')\"\n    }\n2025-11-19 23:14:03,020 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.020799+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~/test/folder1> \"\n    }\n2025-11-19 23:14:03,021 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.021080+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='hop test/folder2', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after='~/test/folder2')\"\n    }\n2025-11-19 23:14:03,072 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.072641+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-19 23:14:03,073 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.073330+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~/test/folder1> \"\n    }\n2025-11-19 23:14:03,073 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.073739+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='log execute 2', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-19 23:14:03,125 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.124957+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-19 23:14:03,125 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.125217+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~/test/folder1> \"\n    }\n2025-11-19 23:14:03,125 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.125337+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='pwd', sequential_outputs=[Line(text='/app/test/folder1', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:14:03,178 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.178167+05:30\",\n        \"type\": \"output\",\n        \"details\": \"/app/test/folder1\"\n    }\n2025-11-19 23:14:03,178 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.178587+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~/test/folder1> \"\n    }\n2025-11-19 23:14:03,178 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.178694+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='log execute 1', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-19 23:14:03,231 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.231167+05:30\",\n        \"type\": \"output\",\n        \"details\": \"/app/test/folder1\"\n    }\n2025-11-19 23:14:03,231 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.231623+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~/test/folder1> \"\n    }\n2025-11-19 23:14:03,231 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.231805+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='pwd', sequential_outputs=[Line(text='/app/test/folder2', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:14:03,284 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.284511+05:30\",\n        \"type\": \"output\",\n        \"details\": \"/app/test/folder1\"\n    }\n2025-11-19 23:14:03,284 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.284960+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~/test/folder1> \"\n    }\n2025-11-19 23:14:03,285 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.285074+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='log', sequential_outputs=[Line(text='hop test/folder1', is_re=False, negative_match=False), Line(text='hop test/folder2', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:14:03,336 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.336094+05:30\",\n        \"type\": \"output\",\n        \"details\": \"hop test/folder1\"\n    }\n2025-11-19 23:14:03,336 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.336342+05:30\",\n        \"type\": \"output\",\n        \"details\": \"hop test/folder2\"\n    }\n2025-11-19 23:14:03,336 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.336411+05:30\",\n        \"type\": \"output\",\n        \"details\": \"pwd\"\n    }\n2025-11-19 23:14:03,336 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:14:03.336676+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~/test/folder1> \"\n    }\n2025-11-19 23:14:03,986 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - WARNING - Failed to remove container tester_66afc888aa8b4091ad3a3adf2eedb6c7: 409 Client Error for http+docker://localhost/v1.51/containers/c3d3c74eec1a9f12ec0f7826f96e20120a7ffe0c7ffcfb8af63d665cf2f57a98?v=False&link=False&force=True: Conflict (\"removal of container c3d3c74eec1a9f12ec0f7826f96e20120a7ffe0c7ffcfb8af63d665cf2f57a98 is already in progress\")\n2025-11-19 23:14:03,987 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x78f014e5b2f0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_66afc888aa8b4091ad3a3adf2eedb6c7', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp39jrsvo_:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~/test/folder1> '\n    match: <re.Match object; span=(0, 36), match='<osnuser@osntesting:~/test/folder1> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 1852806\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e2a080>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:14:03,987 - tester.116dc9f1-c94b-443d-b8e9-4059c108ae94 - INFO - Cleaned up temp_dir: /tmp/tmp39jrsvo_\n"
+}
