@@ -1,0 +1,80 @@
+{
+    "testcase": {
+        "section": "E.3",
+        "description": "Tests that Ctrl+C (SIGINT) terminates the foreground process but not the shell.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "skip_prompt_check": true,
+                "cmd": "sleep 5",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "code": "c",
+                "output": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "echo Shell is still alive",
+                "sequential_outputs": [
+                    {
+                        "text": "Shell is still alive",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-30T15:11:17.801855+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:11:17.802330+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=True, cmd='sleep 5', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:11:17.852880+05:30",
+            "type": "input",
+            "details": "ControlSignal(expect_exit=False, skip_prompt_check=False, code='c', output=None)"
+        },
+        {
+            "time": "2025-11-30T15:11:17.902403+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:11:17.902808+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='echo Shell is still alive', sequential_outputs=[Line(text='Shell is still alive', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:11:17.957562+05:30",
+            "type": "output",
+            "details": "Shell is still alive"
+        },
+        {
+            "time": "2025-11-30T15:11:17.958032+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> sleep 5\n<osnuser@osntesting:~> echo Shell is still alive\nShell is still alive\r\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-30 15:11:16,930 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x70b0545618b0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_6bc67f6c0b48486babe7b2841d620279', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmppd5umrcn:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1064381\n    child_fd: 65\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x70b054557940>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 15:11:17,802 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:11:17.801855+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:11:17,802 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:11:17.802330+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=True, cmd='sleep 5', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 15:11:17,853 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:11:17.852880+05:30\",\n        \"type\": \"input\",\n        \"details\": \"ControlSignal(expect_exit=False, skip_prompt_check=False, code='c', output=None)\"\n    }\n2025-11-30 15:11:17,901 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - DEBUG - Sent SIGINT to container tester_6bc67f6c0b48486babe7b2841d620279\n2025-11-30 15:11:17,902 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:11:17.902403+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:11:17,902 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:11:17.902808+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='echo Shell is still alive', sequential_outputs=[Line(text='Shell is still alive', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 15:11:17,957 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:11:17.957562+05:30\",\n        \"type\": \"output\",\n        \"details\": \"Shell is still alive\"\n    }\n2025-11-30 15:11:17,958 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:11:17.958032+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:11:18,364 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x70b0545618b0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_6bc67f6c0b48486babe7b2841d620279', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmppd5umrcn:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: 129\n    flag_eof: False\n    pid: 1064381\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x70b054557940>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 15:11:18,364 - tester.4b3169f9-0845-42f4-bed1-0e7d9bce3e0d - INFO - Cleaned up temp_dir: /tmp/tmppd5umrcn\n"
+}

@@ -1,0 +1,14 @@
+{
+    "test_id": "test_69",
+    "section": "C.1",
+    "description": "Tests that a non-existent command prints 'Command not found!'.",
+    "passed": false,
+    "failure": {
+        "step_index": 0,
+        "command": "nonexistentcommand",
+        "reason": "Incorrect number of output lines for sequential check.",
+        "expected": 1,
+        "actual": 0
+    },
+    "score": 0.0
+}
